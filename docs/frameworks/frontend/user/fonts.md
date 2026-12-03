@@ -22,6 +22,7 @@ For example:
     font-family: "Nunito Sans", "Calibri", "Arial", "sans-serif";
     line-height: 1.4em;
     font-weight: 400;
+    --dbp-override-font-weight-bold: 600;
   }
 </style>
 ```
@@ -57,5 +58,16 @@ Note:
 
 ## Font weights
 
-Our web components use the css property font-weight with the relative weight values lighter and bolder.
-So be carefully with the initial font weight. Take a look at this documentation about relative font weight at [developer.mozilla.org](https://developer.mozilla.org/en-US/docs/Web/CSS/font-weight#meaning_of_relative_weights){:target="\_blank"}.
+Our components use the font-weight inherited from the parent element, and for
+bold text, the font-weight is set to bolder by default.
+
+For example, this means a base weight of 300 will result in bold text having a
+weight of 400 (bolder than the base) and a base weight of 400 will result in
+bold text having a weight of 700.
+
+You can adjust the bold weight by setting the `--dbp-override-font-weight-bold`
+CSS variable.
+
+See
+[developer.mozilla.org](https://developer.mozilla.org/en-US/docs/Web/CSS/font-weight#meaning_of_relative_weights){:target="\_blank"}
+for more information about the meaning of relative font weights.
