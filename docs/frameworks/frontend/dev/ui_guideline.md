@@ -9,7 +9,7 @@ The App Shell is the outermost structural frame of any DBP application. It loads
 The App Shell consists of three main structural components:
 
 1. Header `<header>` - Contains the main navigation elements [[Fig. 1]](#fig1)
-2. Side Menu `<aside>` - Contains the activity navigation links [[Fig. 3]](#fig3)
+2. Side Menu `<nav>` - Contains the activity navigation links [[Fig. 3]](#fig3)
 3. Main Content Area `<main>` - Renders the current activity content [[Fig.4]](#fig4)
 
 ### App Shell Behavior
@@ -43,7 +43,7 @@ The App Shell supports theming via CSS custom properties (CSS variables). All Ap
 
 The top navigation [[Fig. 1]](#fig1) is placed in the slot "header" `<header>`. It is centered horizontally and contains the following elements:
 
-- Menu toggle: opens the `<aside>` side menu and switches between standard layout and wide layout
+- Menu toggle: opens the `<nav>` side menu and switches between standard layout and wide layout
 - Dark/Light mode switch
 - Language switch (EN / DE)
 - Login / Logged-in user indicator
@@ -58,7 +58,7 @@ The top navigation [[Fig. 1]](#fig1) is placed in the slot "header" `<header>`. 
 <figcaption><b>Fig. 2: Listed activities in sidemenu</b></figcaption>
 </figure>
 
-The side menu `<aside>` lists the available activities of the application [[Fig. 2]](#fig2).
+The side menu `<nav>` lists the available activities of the application [[Fig. 2]](#fig2).
 
 - The active activity is displayed in bold and highlighted with a red vertical line on the left edge.
 - Inactive activities are displayed in regular weight without a marker.
@@ -67,7 +67,7 @@ The side menu `<aside>` lists the available activities of the application [[Fig.
 
 The following breakpoints govern responsive navigation behavior:
 
-- At 1100 px and below, the `<aside>` side menu collapses into a dropdown that slides in from the top of the screen [Fig. 3](#fig3).
+- At 1100 px and below, the `<nav>` side menu collapses into a dropdown that slides in from the top of the screen [Fig. 3](#fig3).
 - At 490 px and below, the contrast switcher and language switcher move inside the dropdown to free space for the login name in the center [Fig. 3](#fig3).
 
 <figure id="fig3" style="margin:0;" markdown>
@@ -111,13 +111,13 @@ All UI flows follow one of two patterns. The appropriate pattern must be chosen 
 ### Informational views
 
 In information views, all UI elements are of equal weight. The user decides independently what to do next.
-All buttons are equivalent (Secondary Button) [Fig. 10](#fig10). The user is not guided through a defined sequence.
+All buttons are equivalent (Secondary Button) [Fig. 11](#fig11). The user is not guided through a defined sequence.
 Example: [ Clipboard Management activity](https://dbp-demo.tugraz.at/apps/activity-showcase/de/clipboard){:target="\_blank"}.
 
 ### Click-through flow
 
 In a click-through flow, the developer defines the steps required to proceed.
-A primary "call-to-action" button [[Primary-Button]](#primary-button) [[Fig. 11]](#fig11) always marks the next step.
+A primary "call-to-action" button [[Primary-Button]](#primary-button) [[Fig. 12]](#fig12) always marks the next step.
 See the [Buttons](#buttons) section for placement rules.
 
 ## Layout and Grid System
@@ -135,7 +135,7 @@ The app shell stores the selected preference in local storage, ensuring it remai
 #### Standard Layout
 
 - Default layout for all apps in desktop view down to a viewport width of 1100 px [[Fig.6]](#fig6).
-- The side menu `<aside>` is positioned on the left side of the screen.
+- The side menu `<nav>` is positioned on the left side of the screen.
 - The main content area `<main>` occupies the remaining space and contains the active activity.
 - Optimized for navigation-heavy workflows where frequent access to the side menu is required.
 
@@ -148,16 +148,24 @@ The app shell stores the selected preference in local storage, ensuring it remai
 
 #### Wide Layout
 
-Default layout at viewport widths of 1100 px and below [[Fig.7]](#fig7).
-The side menu `<aside>` collapses into a dropdown positioned at the top of the screen. An icon + label in the top-left corner of the header opens this menu.
-The main content area `<main>` spans the full width below the `<aside>` navigation [[Fig.7]](#fig7)
-Optimized for content-heavy workflows requiring maximum screen space, such as the Cabinet filter view, or for use on small laptop screens.
-
+At viewport widths of 1100px or less, the wide layout is the default [[Fig.7]](#fig7).
 <figure id="fig7" style="width:100%;" markdown>
 
 ![Wide layout desktop visualization](../../frontend/assets/ui_images/template_desktop_wide.svg){ style="width:100%; border: 1px solid black; margin: auto;" }
 
-<figcaption><b>Fig. 7: Wide layout visualization</b></figcaption>
+<figcaption><b>Fig. 7: Wide layout visualization from viewport 1100px and below</b></figcaption>
+</figure>
+
+Above 1100px, users can switch to the wide layout by collapsing the side menu, allowing the main content area to expand to a maximum width of 1400px.
+The side menu `<nav>` collapses into a dropdown positioned at the top of the screen. An icon + label in the top-left corner of the header opens this menu.
+The main content area `<main>` spans the full width [[Fig.8]](#fig8).
+Optimized for content-heavy workflows requiring maximum screen space, such as the Cabinet filter view, or for use on small laptop screens.
+
+<figure id="fig8" style="width:100%;" markdown>
+
+![Wide layout desktop visualization](../../frontend/assets/ui_images/template_desktop_wide1400.svg){ style="width:100%; border: 1px solid black; margin: auto;" }
+
+<figcaption><b>Fig. 8: Wide layout visualization after collapsing the side menu</b></figcaption>
 </figure>
 
 ### Maximum Content Width
@@ -226,18 +234,18 @@ Inside buttons, icons are 22 x 22 px. When icons appear without a surrounding bu
 - The touch target must be at least 40 x 40 px.
 - The icon itself must be between 22 x 22 px and 24 x 24 px, depending on the legibility of the symbol.
 
-<figure id="fig8" style="margin:0; text-align:left;" markdown>
+<figure id="fig9" style="margin:0; text-align:left;" markdown>
 
 ![Touch target size: 40 x 40 px container with icon inside](../../frontend/assets/ui_images/icon40x40.png){ style="width:55%; border: 1px solid black; margin: 0;" }
 
-<figcaption style="text-align: left;"><b>Fig. 8: Touch target size: 40 x 40 px container with icon inside</b></figcaption>
+<figcaption style="text-align: left;"><b>Fig. 9: Touch target size: 40 x 40 px container with icon inside</b></figcaption>
 </figure>
 
-<figure id="fig9" style="margin:0; text-align:left;" markdown>
+<figure id="fig10" style="margin:0; text-align:left;" markdown>
 
 ![Icon size inside the touch target: 24 x 24 px](../../frontend/assets/ui_images/icon20x20.png){ style="width:55%; border: 1px solid black; margin: 0;" }
 
-<figcaption style="text-align: left;"><b>Fig. 9: Icon size inside the touch target: 24 x 24 px</b></figcaption>
+<figcaption style="text-align: left;"><b>Fig. 10: Icon size inside the touch target: 24 x 24 px</b></figcaption>
 </figure>
 
 ### Buttons
@@ -252,13 +260,13 @@ A single button is aligned to match the text alignment of its containing section
 #### Button Groups
 
 Button groups may consist of buttons and text elements. Text elements within a button group must be treated as buttons for alignment purposes.
-When multiple buttons are present, they are distributed evenly across the full width of the section. Buttons with related functions may be combined into a logical group (a single `<div>`). That grouped element is then distributed evenly together with any standalone buttons. [[Fig.10]](#fig10)
+When multiple buttons are present, they are distributed evenly across the full width of the section. Buttons with related functions may be combined into a logical group (a single `<div>`). That grouped element is then distributed evenly together with any standalone buttons. [[Fig.11]](#fig11)
 
-<figure id="fig10" style="width:100%;" markdown>
+<figure id="fig11" style="width:100%;" markdown>
 
 ![Buttongroups](../../frontend/assets/ui_images/buttongroup_desktop.svg){ style="width:100%; border: 1px solid black;" }
 
-<figcaption><b>Fig. 10: Buttongroups</b></figcaption>
+<figcaption><b>Fig. 11: Buttongroups</b></figcaption>
 </figure>
 
 #### Primary Button
@@ -266,35 +274,23 @@ When multiple buttons are present, they are distributed evenly across the full w
 CSS classes: `"button` and ` is-primary"`. The primary button always marks the next step or
 call-to-action in the UI flow. In a Click-through flow, the primary button is placed at the far right. [[Fig. 23]](#fig23)
 
-<figure id="fig11" style="margin:0;" markdown>
+<figure id="fig12" style="margin:0;" markdown>
 
 ![Primary button](../../frontend/assets/ui_images/dbp_ui_primary.svg)
 
-<figcaption style="text-align: left;"><b>Fig. 11: Primary button</b></figcaption>
+<figcaption style="text-align: left;"><b>Fig. 12: Primary button</b></figcaption>
 </figure>
 
 #### Secondary Button
 
 CSS classes: `button` and `is-secondary`.
-The secondary button is used for all actions that are not required for the main process flow. [[Fig. 10]](#fig10)
-
-<figure id="fig12" style="margin:0;" markdown>
-
-![Secondary button](../../frontend/assets/ui_images/dbp_ui_secondary.svg)
-
-<figcaption style="text-align: left;"><b>Fig. 12: Secondary button</b></figcaption>
-</figure>
-
-#### Tertiary Button
-
-CSS classes: `button` and `is-tertiary"`.
-The tertiary button is used for reset or clear actions (e.g., clearing search fields or filters) [[Fig. 13]](#fig13)
+The secondary button is used for all actions that are not required for the main process flow. [[Fig. 11]](#fig11)
 
 <figure id="fig13" style="margin:0;" markdown>
 
-![Tertiary button](../../frontend/assets/ui_images/tertiary-btn.svg)
+![Secondary button](../../frontend/assets/ui_images/dbp_ui_secondary.svg)
 
-<figcaption style="text-align: left;"><b>Fig. 13: Tertiary button</b></figcaption>
+<figcaption style="text-align: left;"><b>Fig. 13: Secondary button</b></figcaption>
 </figure>
 
 #### Buttons in Responsive Web Design
@@ -312,7 +308,7 @@ The entire table uses a three-column structure: left, center, and right [[Fig. 1
 In case of a data table [[Fig. 16]](#fig16), the left and right columns are frozen (sticky) and remain visible at all times. The center section contains the variable data columns and scrolls horizontally, sliding beneath the sticky columns.
 
 - Left column: checkbox and row ID.
-- Right column: optional column settings icon in the table header row; icon-only row action buttons in data rows.
+- Right column: optional column settings icon in the table header row; at most a main-action icon and a kebab-menu icon for single actions in each data row.
 
 ### Tables with Fixed Content
 
@@ -320,14 +316,14 @@ Tables with fixed content [[Fig. 14]](#fig14) are used when the number and relat
 
 <figure id="fig14" style="width:100%;" markdown>
 
-![Table with fix and selectable content (desktop)](../../frontend/assets/ui_images/fixed-tables_desktop.svg){ style="width:100%; border: 1px solid black;" }
+![Table with fix and selectable content (desktop)](../../frontend/assets/ui_images/fixed-tables-desktop.svg){ style="width:100%; border: 1px solid black;" }
 
 <figcaption><b>Fig. 14: Table with fix and selectable content (desktop)</b></figcaption>
 </figure>
 
 <figure id="fig15" style="width:50%; margin:0; text-align:left;" markdown>
 
-![Table with fix and selectable content (mobile)](../../frontend/assets/ui_images/fixed-tables_mobile.svg){ style="width:55%; border: 1px solid black; margin: 0;" }
+![Table with fix and selectable content (mobile)](../../frontend/assets/ui_images/fixed-tables-mobile.svg){ style="width:55%; border: 1px solid black; margin: 0;" }
 
 <figcaption><b>Fig. 15: Table with fix and selectable content (mobile)</b></figcaption>
 </figure>
@@ -335,11 +331,11 @@ Tables with fixed content [[Fig. 14]](#fig14) are used when the number and relat
 ### Data Tables
 
 Data tables [[Fig. 16]](#fig16), [[Fig. 17]](#fig17) are used when the number or weight of columns is unknown, or when a large volume of data is expected. Because column widths cannot be predetermined, no columns can be collapsed. Instead, the table body scrolls horizontally.
-The table has a three-column structure: a frozen left column, a scrollable center section, and a frozen right column. The left column always contains a checkbox and a row ID. The right column is always visible and contains an optional column settings icon in the table header and icon-only row action buttons per row. One of the row actions is always a preview icon that opens a detail modal for the selected row.
+The table has a three-column structure: a frozen left column, a scrollable center section, and a frozen right column. The left column always contains a checkbox and a row ID. The right column is always visible and contains an optional column settings icon in the table header. Each data row displays at most two icons there: an optional main-action icon and a kebab-menu icon for the remaining single actions.
 
 <figure id="fig16" style="width:100%;" markdown>
 
-![Datatable](../../frontend/assets/ui_images/data-tables_desktop.svg){ style="width:100%; border: 1px solid black;" }
+![Datatable](../../frontend/assets/ui_images/data-tables-desktop.svg){ style="width:100%; border: 1px solid black;" }
 
 <figcaption><b>Fig. 16: Datatable</b></figcaption>
 </figure>
@@ -365,13 +361,13 @@ Table title styling: `font-size: 1.17em; border-bottom: 3px solid var(--dbp-prim
 
 #### Table Actions
 
-Table actions are displayed as buttons above the table. Each button opens a dropdown menu listing the available actions [[Fig. 18]](#fig18). Actions apply to the entire table unless one or more rows are selected, in which case the actions apply only to the selected rows.
+A multi-action button above the table opens a menu listing actions that apply to the entire table [[Fig. 18]](#fig18).
 
 <figure id="fig18" style="width:50%; margin:0; text-align:left;" markdown>
 
 ![Table title and action dropdown example for tables](../../frontend/assets/ui_images/dbi-ui-tableTitle_actions-dropdown.png){ style="width:40%; border: 1px solid black; margin:0;" }
 
-<figcaption><b>Fig. 18: Table title and action dropdown example for tables</b></figcaption>
+<figcaption><b>Fig. 18: Table title and multi action dropdown example for tables</b></figcaption>
 </figure>
 
 #### Table Searchbar
@@ -401,9 +397,9 @@ An export button is placed at the far right of the table toolbar. It opens a dro
 By default, "n shown" (See [[Fig. 14]](#fig14), [[Fig. 16]](#fig16)) is displayed next to the entry count selector. When rows are selected, "n selected" is appended to the string.
 "Reset search" is disabled by default and becomes active only after the user has interacted with the search controls.
 
-#### Rows and Row Actions
+#### Single Actions
 
-Each row has its own set of action icons placed in the right column. These row actions target only the individual row and are rendered as icon-only interactive elements. One row action is always a preview icon that opens a modal with a summary of the row data.
+Single actions apply only to the individual row. If there is only one single action, its icon appears directly in the right column; no kebab menu is needed. If there are multiple single actions, at most two icons may appear there: one for the main action and one for the kebab menu containing all other single actions. The developer decides which single action, if any, is the main action. If no main action is designated, all single actions are listed in the kebab menu, leaving only the kebab icon visible in the right column.
 
 #### Table Footer
 
@@ -411,12 +407,12 @@ If a table contains more than 10 entries, pagination controls are displayed cent
 
 ## Modals
 
-Modals are built using the `<dbp-modal>` component. Three types are distinguished: Detail Modals [[Fig. 23]](#fig23),
-Modals with Tabs [[Fig. 24]](#fig24), and Modals with Subtabs [[Fig. 25]](#fig25).
+Modals are built using the `<dbp-modal>` component. Four types are distinguished: Detail Modals [[Fig. 23]](#fig23),
+Modals with Tabs [[Fig. 24]](#fig24), Modals with Subtabs [[Fig. 25]](#fig25), and Modals with an Info Panel [[Fig. 26]](#fig26).
 
 ### Modal Header Slot
 
-The <dbp-modal> component provides two header variants:
+The <dbp-modal> component provides two header variants, the default header and the advanced header. The default header is used for smaller and simple modals, while the advanced header is used for modals that require additional context or navigation. The choice of header variant depends on the complexity of the modal's content and the user's needs.
 
 **1. Default header** [[Fig. 21]](#fig21).
 
@@ -432,14 +428,14 @@ The <dbp-modal> component provides two header variants:
 
 **2. Advanced header** [[Fig. 22]](#fig22).
 
-- Icon + `<h2>` large, bold title
+- Icon + `<h2>` large
 - Close icon (X) in the top-right corner
 
 <figure id="fig22" style="width:100%;" markdown>
 
 ![Modal Header bold](../../frontend/assets/ui_images/modal-header-bold.svg){ style="width:100%; border: 1px solid black;" }
 
-<figcaption><b>Fig. 22: Advanced header, big and bold title</b></figcaption>
+<figcaption><b>Fig. 22: Advanced header </b></figcaption>
 </figure>
 
 ### Detail Modal
@@ -484,6 +480,24 @@ On mobile, the primary tabs appear above the subtabs to maintain a clear navigat
 <figcaption><b>Fig. 25: Modal with Subtabs</b></figcaption>
 </figure>
 
+### Modal with Info Panel
+
+An expandable info panel provides additional information, such as legends or hints. The trigger can be placed anywhere in the modal; in this example, it is in the footer. When expanded, the panel matches the height of the modal content. The panel content is scrollable, while its header remains sticky. The panel is closed by clicking its header with the left-pointing chevron icon. On mobile devices, the panel expands downward and can be collapsed again [[Fig. 27]](#fig27).
+
+<figure id="fig26" style="width:100%;" markdown>
+
+![Modal with expanded info panel next to the modal content](../../frontend/assets/ui_images/Modal_info_panel.svg){ style="width:100%; border: 1px solid black;" }
+
+<figcaption><b>Fig. 26: Modal with Info Panel on desktop</b></figcaption>
+</figure>
+
+<figure id="fig27" style="width:33%; margin:0;" markdown>
+
+![Responsive modal with expanded info panel below the modal content](../../frontend/assets/ui_images/Modal_info_panel_mobile.svg){ style="width:100%; border: 1px solid black;" }
+
+<figcaption><b>Fig. 27: Modal with Info Panel on mobile</b></figcaption>
+</figure>
+
 ### X and Cancel Buttons
 
 Every modal includes a close button labeled "X" in the upper-right corner. This button closes the modal without making any changes.
@@ -494,7 +508,7 @@ If the modal is informational only (e.g., a preview or directory selection), a "
 
 ### Hover State
 
-The CSS variable `var(--dbp-override-hover-background-color)` is declared on all interactive elements that support a hover color. Whether the hover effect is visible depends on the active theme and needs to be declared if a hover color is preferred.
+The CSS variable `--dbp-override-hover-background-color` is available on all interactive elements that support a hover color, but has no value by default. To provide visual feedback on hover, assign a color to this variable.
 No specific hover appearance is prescribed for any individual interactive element. Elements are designed to communicate their interactivity through their default appearance: buttons look like buttons, links are underlined.
 
 ### Active State
@@ -503,37 +517,37 @@ The active state is always indicated by the `var(--dbp-accent)` color and `font-
 The inactive counterpart uses `font-size: 0.85rem`.
 
 - Active activities in the side menu and active subtabs are highlighted with bold text and a vertical
-  accent-colored line on the left edge. [[Fig.26]](#fig26)
-- Active tabs display colored icons and bold text [[Fig.27]](#fig27). Same applies for active subtabs [[Fig.28]](#fig28).
-
-<figure id="fig26" style="margin:0;" markdown>
-
-![Active activity in the side menu: bold text with a red vertical accent line on the left](../../frontend/assets/ui_images/active-activity.svg){ style="margin:0;" }
-
-<figcaption style="text-align: left;"><b>Fig. 26: Active activity in the side menu: bold text with a red vertical accent line on the left</b></figcaption>
-</figure>
-
-<figure id="fig27" style="margin:0;" markdown>
-
-![Active tab vs. two inactive tabs](../../frontend/assets/ui_images/active-tab.svg){ style="margin:0; border: 1px solid black;" }
-
-<figcaption style="text-align: left; margin:20px 0;"><b>Fig. 27: Active tab vs. two inactive tabs</b></figcaption>
-</figure>
+  accent-colored line on the left edge. [[Fig.28]](#fig28)
+- Active tabs display colored icons and bold text [[Fig.29]](#fig29). Same applies for active subtabs [[Fig.30]](#fig30).
 
 <figure id="fig28" style="margin:0;" markdown>
 
+![Active activity in the side menu: bold text with a red vertical accent line on the left](../../frontend/assets/ui_images/active-activity.svg){ style="margin:0;" }
+
+<figcaption style="text-align: left;"><b>Fig. 28: Active activity in the side menu: bold text with a red vertical accent line on the left</b></figcaption>
+</figure>
+
+<figure id="fig29" style="margin:0;" markdown>
+
+![Active tab vs. two inactive tabs](../../frontend/assets/ui_images/active-tab.svg){ style="margin:0; border: 1px solid black;" }
+
+<figcaption style="text-align: left; margin:20px 0;"><b>Fig. 29: Active tab vs. two inactive tabs</b></figcaption>
+</figure>
+
+<figure id="fig30" style="margin:0;" markdown>
+
 ![Active subtab (left) vs. inactive subtab (right)](../../frontend/assets/ui_images/active-subtab.svg){ style="margin:0;" }
 
-<figcaption style="text-align: left; margin:20px 0;"><b>Fig. 28: Active subtab (left) vs. inactive subtab (right)</b></figcaption>
+<figcaption style="text-align: left; margin:20px 0;"><b>Fig. 30: Active subtab (left) vs. inactive subtab (right)</b></figcaption>
 </figure>
 
 Toggle switches are off by default, using the `var(--dbp-muted)` color. When activated, the color changes to `var(--dbp-info)`.
 
-<figure id="29" style="margin:0;" markdown>
+<figure id="fig31" style="margin:0;" markdown>
 
 ![Example: Toggle Switch](../../frontend/assets/ui_images/toggleswitch.png){ style="margin:0; width:35%;" }
 
-<figcaption style="text-align: left; margin:20px 0;"><b>Fig.29: Toggle Switch</b></figcaption>
+<figcaption style="text-align: left; margin:20px 0;"><b>Fig.31: Toggle Switch</b></figcaption>
 </figure>
 
 ### Focus
@@ -545,11 +559,11 @@ No custom focus style is currently defined. The browser default focus indicator 
 Disabled elements are rendered at `opacity: 0.5`. They remain visually recognizable but are not interactive. This applies to buttons and links that are temporarily unavailable.
 Example: In [Formalize](https://github.com/digital-blueprint/formalize-app){:target="\_blank"}, the submission button remains disabled until all required fields have been completed.
 
-<figure id="fig30" style="margin:0;" markdown>
+<figure id="fig32" style="margin:0;" markdown>
 
 ![disabled state button 50% opacity](../../frontend/assets/ui_images/disabled_state.svg){ style="margin:0;" }
 
-<figcaption style="text-align: left; margin:20px 0;"><b>Fig. 30: Disabled State button at 50% opacity</b></figcaption>
+<figcaption style="text-align: left; margin:20px 0;"><b>Fig. 32: Disabled State button at 50% opacity</b></figcaption>
 </figure>
 
 ### Loading State
@@ -560,30 +574,30 @@ See also: [Toolkit-Showcase > Mini Spinner](https://dbp-dev.tugraz.at/apps/toolk
 
 ### Feedback
 
-Because no hover state is specified, the primary feedback for user interaction is the completion of the triggered action itself: A new window opens, a modal closes, or a result is displayed. The successful execution of the action serves as the feedback signal.
+Visual feedback on hover is disabled by default and can be enabled by setting `--dbp-override-hover-background-color`. Without it, the completion of the triggered action provides feedback: a new window opens, a modal closes, or a result is displayed.
 
 ### Error Handling
 
 Notification are built using the `<dbp-notification>` component. They are displayed at the top of the screen by default to communicate information, success, status updates, or errors. The placement can be also changed (Eg. Within a modal).
 The notification width can be customized per app by setting the --dbp-notification-max-width CSS variable on the dbp-notification host element, e.g. ".my-app dbp-notification { --dbp-notification-max-width: 20rem; }".
 Notifications can be dismissed manually via an "X" button and may include a countdown timer that can be configured as needed.
-Errors may also be displayed within a notification banner. In this case [[Fig.31]](#fig31), the banner includes a clear error message and the relevant contextual data.
+Errors may also be displayed within a notification banner. In this case [[Fig.33]](#fig33), the banner includes a clear error message and the relevant contextual data.
 
-<figure id="fig31" style="width:45%;" markdown>
+<figure id="fig33" style="width:45%;" markdown>
 
 ![Notification banner (error type): bold title "Item deleted", message body with item ID and event ID, countdown progress bar at the bottom, dismiss button (X) top-right](../../frontend/assets/ui_images/error-notification.png){ style="width:100%; border: 1px solid black;" }
 
-<figcaption><b>Fig. 31: Notification banner (error type)</b></figcaption>
+<figcaption><b>Fig. 33: Notification banner (error type)</b></figcaption>
 </figure>
 
 Every error outside of a notification banner must include a meaningful error message and the warning-high.svg icon
 in the color `var(--dbp-danger-surface-border-color)`.
 
-<figure id="fig32" style="width:100%;" markdown>
+<figure id="fig34" style="width:100%;" markdown>
 
 ![An highlighted error occurs in the App esign](../../frontend/assets/ui_images/error_handling_esign.png){ style="width:100%; border: 1px solid black;" }
 
-<figcaption><b>Fig. 32: Highlighted Error in the App "Esign"</b></figcaption>
+<figcaption><b>Fig. 34: Highlighted Error in the App "Esign"</b></figcaption>
 </figure>
 
 ## Animations
@@ -593,11 +607,12 @@ The DBP app uses a small set of functional animations. All animations serve a sp
 ### Toggle Switch Animation
 
 When the toggle switch changes between On and Off states, the toggle knob slides smoothly to indicate the transition.
-See [[Fig.29]](#fig29) for the two states.
+See [[Fig.31]](#fig31) for the two states.
 
 ### Modal Animation
 
 Modals open as popup overlays without a transition animation. They appear instantaneously.
+Specifically the info panel of an info modal on desktop slides out to the right of the modal when opened and slides back in when closed. On mobile devices, the info panel slides down below the modal content when opened and slides back up when closed. See [[Fig.26]](#fig26).
 
 ### Responsive Side-Menu Animation
 
@@ -666,13 +681,13 @@ Heading levels must not be skipped.
 All headings in the content area (`<h1>` through `<h6>`) use `font-weight: 300` (Light).
 In modals, all headings, including table headings, must use `font-weight: 600` (Semi-bold).
 See [[Fig.16]](#fig16) (Data Tables). Semi-bold must also be applied whenever contrast with adjacent body text
-is needed, for example for labeled data in lists in Cabinet App[[Fig.33]](#fig33).
+is needed, for example for labeled data in lists in Cabinet App[[Fig.35]](#fig35).
 
-<figure id="fig33" style="width:100%;" markdown>
+<figure id="fig35" style="width:100%;" markdown>
 
 ![Example of highlighting text header in bold font compared to data](../../frontend/assets/ui_images/cabinet_person-modal-list.svg){ style="width:100%; border: 1px solid black;" }
 
-<figcaption><b>Fig. 33: Example of highlighting text header in bold font compared to data</b></figcaption>
+<figcaption><b>Fig. 35: Example of highlighting text header in bold font compared to data</b></figcaption>
 </figure>
 
 ## Accessibility Guidelines
